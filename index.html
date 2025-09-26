@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Portfolio</title>
+    <style>
+      /* CSS Styles */
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+      header {
+        background-color: #007bff;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+      header h1 {
+        margin: 0;
+      }
+      nav {
+        background-color: #333;
+        padding: 10px;
+        text-align: center;
+      }
+      nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      nav a:hover {
+        color: #007bff;
+      }
+      section {
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 800px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      #about p {
+        line-height: 1.6;
+      }
+      #skills ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      #skills li {
+        background-color: #e9ecef;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      #projects .project {
+        margin-bottom: 20px;
+      }
+      #projects .project h3 {
+        margin-bottom: 5px;
+      }
+      #contact form {
+        display: flex;
+        flex-direction: column;
+      }
+      #contact input,
+      #contact textarea {
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      #contact button {
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      #contact button:hover {
+        background-color: #0056b3;
+      }
+      footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #333;
+        color: white;
+      }
+      /* Animation for skills */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      #skills li {
+        animation: fadeIn 1s ease-in-out;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Md Torikul Islam</h1>
+      <p>Full-Stack Developer | ML Enthusiast</p>
+    </header>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Hi, I'm a passionate developer with expertise in web development and
+        machine learning. I enjoy building scalable applications and solving
+        complex problems using modern technologies.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Next.js - Building server-side rendered React applications</li>
+        <li>Zustand - State management for React apps</li>
+        <li>Python - General-purpose programming, scripting, and automation</li>
+        <li>
+          Machine Learning (ML) - Building models with libraries like
+          TensorFlow, PyTorch, scikit-learn
+        </li>
+        <li>HTML, CSS, JavaScript - Core web technologies</li>
+        <li>And more: React, Node.js, SQL, Data Science tools, etc.</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>ML-Powered Recommendation System</h3>
+        <p>
+          Built using Python and scikit-learn. A system that recommends products
+          based on user behavior.
+        </p>
+      </div>
+      <div class="project">
+        <h3>Next.js E-Commerce Site</h3>
+        <p>
+          Full-stack app with Next.js, Zustand for state management, and
+          integrated payment gateways.
+        </p>
+      </div>
+      <div class="project">
+        <h3>Python Data Analysis Tool</h3>
+        <p>
+          A script for analyzing large datasets, visualizing trends with
+          Matplotlib and Pandas.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Your Name. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // JavaScript for form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const message = document.getElementById("message").value;
+
+          if (name && email && message) {
+            alert(`Thank you, ${name}! Your message has been sent.`);
+            // Here you could add actual form submission logic, e.g., via fetch to an API
+            this.reset();
+          } else {
+            alert("Please fill in all fields.");
+          }
+        });
+
+      // Simple scroll animation for navigation
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          const targetElement = document.getElementById(targetId);
+          targetElement.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
